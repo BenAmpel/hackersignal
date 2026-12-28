@@ -253,7 +253,7 @@ redistribution; research-only and pointer-only sources follow the terms listed i
 
 ## Acknowledgments
 
-We thank Sunny Raghvendra Singh ([@beartester34](https://github.com/beartester34)) for identifying the discrepancies in the label audit.
+<sub>We thank Sunny Raghvendra Singh ([@beartester34](https://github.com/beartester34)) for identifying the discrepancies in the label audit that led to this correction.</sub>
 
 ## Contact
 
