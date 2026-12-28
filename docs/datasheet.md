@@ -112,14 +112,14 @@ Yes — the collection and preprocessing scripts are available in the `src/etg/c
 
 **Were any benchmark labels created by human annotators?**
 No. All benchmark labels are derived automatically:
-- Task 1 (CVE-R) labels: metadata-derived CVE linkages from source URL or CVE regex extraction; only low/medium CVE-linkage audit risk sources included (CISA KEV, CVEfixes, HackerOne)
+- Task 1 (CVE-R) labels: metadata-derived CVE linkages from source URL or CVE regex extraction; 22 sources, listed in `data/benchmark_v2/task1_cve_linkage/meta.json`
 - Task 2 (ETC) labels: exploit type from structured metadata fields (ExploitDB exploit descriptions and tags, 0day.today exploit type fields, HackerOne vulnerability type prefixes) mapped to an 8-class taxonomy via deterministic rules
 - Task 3 (TG) labels: same CVE linkage derivation as Task 1; splits defined by CVE publication year to enforce strict gold-set disjointness
 
 **What mechanisms were used to validate labels?**
 The two 240-row packets cover CVE linkage and exploit relevance. Their human review fields are blank. The packet numbers identify audit questions and differ from the benchmark task numbers. Neither packet validates the eight exploit type classes.
 
-Two prompts to GPT-4o-mini generated automated annotator labels. They agreed on 233 of 240 CVE links (97.08% agreement, Cohen’s κ 0.9417, Krippendorff’s nominal α 0.9418, Gwet’s AC1 0.9417). Both accepted 115 links and rejected 118. Empty or placeholder text affected 71 rows across three sources (43 GitHub Advisory, 14 Vulnerability-Lab, 14 0day.today), and both prompts rejected all of them. These decisions support triage only. They cannot establish linkage precision. On exploit relevance the prompts agreed on 231 of 240 rows, with 174 of those decisions matching the benchmark label.
+Two prompts to GPT-4o-mini generated automated annotator labels. They agreed on 233 of 240 CVE links (97.08% agreement, Cohen’s κ 0.9417, Krippendorff’s nominal α 0.9418, Gwet’s AC1 0.9417). Both accepted 115 links and rejected 118. Empty or placeholder text affected 71 rows across three sources (43 GitHub Advisory, 14 Vulnerability-Lab, 14 0day.today), and both prompts rejected all of them. Two LLM agents then re-coded those 71 rows from recovered or re-fetched text, accepting 67 and leaving 4 undecided (`data/audits/llm_agent_recode_2026-07/`). These decisions support triage only. They do not estimate linkage precision. On exploit relevance the prompts agreed on 231 of 240 rows, with 174 of those decisions matching the benchmark label.
 
 The Task 1 and Task 3 builder targets eight or more whitespace-delimited tokens. Both released test sets contain the same three seven-token queries. Task 3 additionally checks that the training and test CVE sets are disjoint. Task 2 uses deterministic mappings from structured metadata and excludes records without a parseable type.
 
@@ -144,7 +144,7 @@ Earlier, smaller versions of the hacker forum data were used in prior work (ISI 
 - The forum sources skew toward English-language, Western cybersecurity communities. Threats emerging from non-English communities may be underrepresented.
 - High-volume historical forum and dark-market imports skew toward 2015-2017 or earlier. Newer public sources such as DeepDarkCTI, 0x00sec, HackerSploit, ParrotSec, and Hack The Box extend into 2026 but are smaller production slices.
 - CISA KEV covers only actively exploited vulnerabilities; using KEV alone as a "critical" proxy will over-represent critical labels relative to the true severity distribution.
-- Task 1 (CVE-R) and Task 3 (TG) should not be interpreted as fully manually validated CVE-linkage benchmarks; labels are metadata-derived and CVE-index absence is not a manual negative annotation. Both tasks are quality-controlled by filtering to low/medium audit-risk source families (CISA KEV, CVEfixes, HackerOne).
+- Task 1 (CVE-R) and Task 3 (TG) should not be interpreted as fully manually validated CVE-linkage benchmarks; labels are metadata-derived and CVE-index absence is not a manual negative annotation.
 - Task 2 (ETC) labels are derived from structured metadata rather than human annotation; the 8-class taxonomy covers the most common vulnerability types but may not capture rare or ambiguous classes equally well. Macro-F1 is the primary metric to surface per-class difficulty rather than accuracy alone.
 - Some public forum/community sources may be released as metadata/pointer-only records depending on source terms and takedown requests.
 

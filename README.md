@@ -174,7 +174,7 @@ hackersignal/
 ├── data/
 │   ├── benchmark_v2/      # committed test splits and task metadata
 │   ├── stats/             # corpus statistics
-│   ├── audits/            # manual audit packets and automated annotator labels
+│   ├── audits/            # audit packets and automated labels
 │   └── release/           # source release manifest and validation
 └── docs/
     ├── datasheet.md
@@ -216,8 +216,9 @@ are also in this repository.
 and 3, and ExploitDB, 0day.today and HackerOne type fields mapped to eight classes by deterministic rules for
 Task 2. The audit uses separate **annotator labels**. Two GPT-4o-mini prompts produced the
 [automated annotator labels](data/audits/llm_judge/llm_judge_summary.json). The manual audit packets in
-`data/audits/` reserve separate fields for human annotator labels, which are blank. The audit measures agreement
-between the prompts, not linkage precision. See the [datasheet](docs/datasheet.md).
+`data/audits/` reserve separate fields for human annotator labels, which are blank. Two LLM agents
+[re-coded 71 linkage rows](data/audits/llm_agent_recode_2026-07/README.md) for which the prompts had received empty or
+template text. The audit does not estimate linkage precision. See the [datasheet](docs/datasheet.md).
 
 **How is leakage prevented?** Every task uses a temporal split, and Task 3 gold CVE sets are disjoint across
 train, validation and test.
@@ -252,7 +253,7 @@ redistribution; research-only and pointer-only sources follow the terms listed i
 
 ## Acknowledgments
 
-We thank Sunny Raghvendra Singh ([@beartester34](https://github.com/beartester34)) for fact-checking assistance.
+We thank Sunny Raghvendra Singh ([@beartester34](https://github.com/beartester34)) for identifying the discrepancies in the label audit.
 
 ## Contact
 
